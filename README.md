@@ -20,8 +20,11 @@ light, and one small charming twist that makes you smile.
 AI-generated picture from `assets/` and writes its bytes verbatim to
 `/output/entry.png`. It then reads the output back and verifies that the byte
 length matches, the bytes are identical, and the JPEG SOI (`0xFFD8`) and EOI
-(`0xFFD9`) markers are present, failing loudly otherwise. The output is fully
-deterministic: two runs produce byte-identical files.
+(`0xFFD9`) markers are present, failing loudly otherwise. It also checks the
+gate directly: the written file must not exceed 1,048,576 bytes, and the
+pixel dimensions parsed from the JPEG header's SOF marker must be at most
+1024 × 1024. The output is fully deterministic: two runs produce
+byte-identical files.
 
 ## Verified output
 
